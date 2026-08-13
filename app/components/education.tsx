@@ -49,7 +49,7 @@ function SidePanel({ imageSrc, imageAlt, rowCount, mobileVisible }: {
                     }}
                 >
                     <Image src={imageSrc} alt={imageAlt} fill
-                        style={{ objectFit: mobileVisible ? "contain" : "cover", objectPosition: "100%" }}
+                        style={{ objectFit: mobileVisible ? "contain" : "cover", objectPosition: "center" }}
                         sizes="(max-width:1024px) 90vw, 30vw" priority
                     />
                     <ZoomHint />
@@ -178,7 +178,7 @@ export default function Education() {
             <TextType text={["Education"]} />
 
             {/* ── Mobile: side panel image on top, then projects ── */}
-            <div className="flex flex-col gap-8 lg:hidden">
+            <div className="flex flex-col gap-8 lg:hidden justify-center ">
                 <SidePanel
                     imageSrc="/inti.png"
                     imageAlt={sidePanelImage.alt}

@@ -37,6 +37,7 @@ export default function About() {
                 </li>
                 <li>Proficient in English, Malay, and Chinese, with experience working in diverse teams.</li>
                 <li>Fundamental knowledge of computer networking through university elective courses.</li>
+                <li>Experienced with Email UI design for eDM campaigns blasting using Brevo and Stripo during internship.</li>
                 <li>Eager to continue learning and contribute to a software development team.</li>
             </ul>
         </GradientCard>
