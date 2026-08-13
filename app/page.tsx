@@ -28,6 +28,7 @@ export default function Home() {
 
       {/* Scrollable content overlay */}
       <main className="relative z-10 w-full max-w-5xl mx-auto px-4 py-20 flex flex-col gap-16 items-center">
+        <p>aaa</p>
         <About />
         <Education />
         <Internship />
