@@ -15,7 +15,7 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Daglas Walter | Portfolio",
+  title: "Portfolio",
   description: "Frontend Developer Portfolio — React, Next.js, TypeScript",
 };
 
