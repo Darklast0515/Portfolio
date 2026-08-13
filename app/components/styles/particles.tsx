@@ -72,7 +72,6 @@ const vertex = /* glsl */ `
     }
     
     gl_Position = projectionMatrix * mvPos;
-    gl_Position = projectionMatrix * mvPos;
   }
 `;
 
@@ -150,13 +149,12 @@ const Particles: React.FC<ParticlesProps> = ({
             container.addEventListener('mousemove', handleMouseMove);
         }
 
-        const count = particleCount;
-        const positions = new Float32Array(count * 3);
-        const randoms = new Float32Array(count * 4);
-        const colors = new Float32Array(count * 3);
+        const positions = new Float32Array(particleCount * 3);
+        const randoms = new Float32Array(particleCount * 4);
+        const colors = new Float32Array(particleCount * 3);
         const palette = particleColors && particleColors.length > 0 ? particleColors : defaultColors;
 
-        for (let i = 0; i < count; i++) {
+        for (let i = 0; i < particleCount; i++) {
             let x: number, y: number, z: number, len: number;
             do {
                 x = Math.random() * 2 - 1;

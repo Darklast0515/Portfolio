@@ -18,7 +18,7 @@ export default function Home() {
           particleCount={800}
           particleSpread={10}
           speed={0.1}
-          particleBaseSize={200}
+          particleBaseSize={150}
           moveParticlesOnHover={true}
           alphaParticles={false}
           disableRotation={false}

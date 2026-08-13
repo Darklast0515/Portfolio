@@ -1,7 +1,24 @@
 'use client';
 
-import { ElementType, useEffect, useRef, useState, createElement, useMemo, useCallback } from 'react';
+import { ElementType, useEffect, useRef, useState, createElement, useMemo } from 'react';
 import { gsap } from 'gsap';
+
+const GRADIENT_TEXT_CSS = `
+  .gradient-text-animated {
+    font-family: var(--font-roboto), Roboto, sans-serif;
+    background-image: linear-gradient(to right, #4061A0, #E6D47B, #EEB8C4, #D0574E, #4061A0);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 4s linear infinite;
+  }
+  @keyframes gradientShift {
+    0%   { background-position: 0% center; }
+    100% { background-position: -200% center; }
+  }
+`;
 
 interface TextTypeProps {
     className?: string;
@@ -55,11 +72,11 @@ const TextType = ({
 
     const textArray = useMemo(() => (Array.isArray(text) ? text : [text]), [text]);
 
-    const getRandomSpeed = useCallback(() => {
+    const getRandomSpeed = () => {
         if (!variableSpeed) return typingSpeed;
         const { min, max } = variableSpeed;
         return Math.random() * (max - min) + min;
-    }, [variableSpeed, typingSpeed]);
+    };
 
     const getCurrentTextColor = () => {
         if (textColors.length === 0) return 'inherit';
@@ -181,26 +198,7 @@ const TextType = ({
             <span className="inline gradient-text-animated" style={{ color: getCurrentTextColor() || 'inherit' }}>
                 {displayedText}
             </span>
-            <style>{`
-                .gradient-text-animated {
-                    font-family: var(--font-roboto), Roboto, sans-serif;
-                    background-image: linear-gradient(to right, #4061A0, #E6D47B, #EEB8C4, #D0574E, #4061A0);
-                    background-size: 200% auto;
-                    -webkit-background-clip: text;
-                    -webkit-text-fill-color: transparent;
-                    background-clip: text;
-                    color: transparent;
-                    animation: gradientShift 4s linear infinite;
-                }
-                @keyframes gradientShift {
-                    0% {
-                        background-position: 0% center;
-                    }
-                    100% {
-                        background-position: -200% center;
-                    }
-                }
-            `}</style>
+            <style>{GRADIENT_TEXT_CSS}</style>
         </>,
         showCursor && (
             <span
