@@ -194,7 +194,7 @@ const projects = [
         title: "Hewlett-Packard (HP)",
         description:
             "Contributed to developing frontend UI page with Hewlett-Packard to engage with clients and HP Partners.",
-        tags: ["React", "Typescript XML(.tsx)", "Next.js", "Tailwind CSS"],
+        tags: ["React", "TypeScript XML(.tsx)", "Next.js", "Tailwind CSS"],
     },
 ];
 
