@@ -5,6 +5,19 @@ import DepthCarousel from "./styles/depthCarousel";
 import { Lightbox, ZoomHint } from "./styles/lightbox";
 import TextType from "./styles/textType";
 
+/* ─── Hook: detect mobile viewport ──────────────────────────────────────── */
+function useIsMobile(breakpoint = 768) {
+    const [isMobile, setIsMobile] = useState(false);
+    useEffect(() => {
+        const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
+        setIsMobile(mq.matches);
+        const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+        mq.addEventListener("change", handler);
+        return () => mq.removeEventListener("change", handler);
+    }, [breakpoint]);
+    return isMobile;
+}
+
 /* ─── Company banner images ──────────────────────────────────────────────── */
 const companyBanners = [
     { src: "/VTF.png", alt: "Virtualtech Frontier Logo" },
@@ -79,8 +92,10 @@ function BannerCarousel({
                             src={slide.src}
                             alt={slide.alt}
                             fill
+                            sizes="(max-width: 768px) 100vw, 80vw"
                             style={{ objectFit: "cover", objectPosition: "center" }}
                             priority={i === 0}
+                            loading={i === 0 ? "eager" : "lazy"}
                         />
                         {/* subtle gradient overlay & zoomhint */}
                         <div
@@ -201,6 +216,32 @@ const projects = [
 /* ─── Main section ───────────────────────────────────────────────────────── */
 export default function Internship() {
     const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+    const isMobile = useIsMobile();
+
+    /* ── Mobile-friendly carousel settings ── */
+    const carouselProps = isMobile
+        ? {
+              cardWidth: 260,
+              cardHeight: 180,
+              depth: 40,
+              spread: 30,
+              tilt: 8,
+              visibleCards: 2,
+              blur: 0,          // skip GPU blur on mobile
+              falloff: 0.3,
+              duration: 300,
+          }
+        : {
+              cardWidth: 550,
+              cardHeight: 280,
+              depth: 100,
+              spread: 80,
+              tilt: 18,
+              visibleCards: 3,
+              blur: 12,
+              falloff: 0.25,
+              duration: 400,
+          };
 
     return (
         <section style={styles.section}>
@@ -208,7 +249,7 @@ export default function Internship() {
             {/* ── Company Banner Carousel ── */}
             <BannerCarousel
                 slides={companyBanners}
-                height={400}
+                height={isMobile ? 220 : 400}
                 autoplayDelay={4500}
                 onImageClick={(src) => setLightboxSrc(src)}
             />
@@ -238,23 +279,15 @@ export default function Internship() {
                 {projects.map((project, i) => (
                     <div key={i} style={styles.card}>
                         {/* ── TOP: Depth Carousel ── */}
-                        <div style={styles.carouselWrap}>
+                        <div style={{ ...styles.carouselWrap, height: isMobile ? 220 : 320 }}>
                             <DepthCarousel
                                 items={project.images}
-                                cardWidth={550}
-                                cardHeight={280}
+                                {...carouselProps}
                                 radius={14}
-                                depth={100}
-                                spread={80}
-                                tilt={18}
                                 tiltDirection="right"
                                 perspective={1200}
-                                visibleCards={3}
-                                falloff={0.25}
-                                blur={12}
                                 autoplay={false}
                                 loop
-                                duration={400}
                                 ease="power3.out"
                                 autoplayDelay={3000}
                                 showControls

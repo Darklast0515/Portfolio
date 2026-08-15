@@ -460,6 +460,8 @@ const DepthCarousel = ({
                             src={item.image}
                             alt={item.alt || ''}
                             draggable={false}
+                            loading={i === 0 ? 'eager' : 'lazy'}
+                            decoding="async"
                         />
                         {active === i && <ZoomHint />}
                         <span
